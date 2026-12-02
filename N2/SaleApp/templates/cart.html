@@ -1,0 +1,46 @@
+{%extends 'layout/base.html'%}
+
+{%block title%}Trang chi giỏ hàng{%endblock%}
+
+{%block content%}
+
+<h3 class="text-info text-center mt-3">TRANG GIỎ HÀNG</h3>
+{%if 'cart' in session and session['cart']%}
+
+<table class="table">
+    <tr>
+        <th>Mã sản phẩm</th>
+        <th>Tên sản phẩm</th>
+        <th>Giá sản phẩm</th>
+        <th>Số lượng</th>
+        <th></th>
+    </tr>
+    {%for p in session['cart'].values()%}
+    <tr>
+        <td>{{p.id}}</td>
+        <td>{{p.name}}</td>
+        <td>{{"{:,.0f}".format(p.price)}} VNĐ </td>
+        <td>{{p.quantity}}</td>
+        <td>
+            <button class="btn btn-danger">X</button>
+        </td>
+    </tr>
+    {%endfor%}
+</table>
+
+<div class="alert alert-info">
+    <h3>Tổng sản phẩm: {{stats_cart.total_quantity}}</h3>
+    <h3>Tổng tiền: {{"{:,.0f}".format(stats_cart.total_amount)}} VNĐ</h3>
+</div>
+
+{%if current_user.is_authenticated%}
+<button class="btn btn-success">Thanh toán</button>
+{%else%}
+<div>Vui lòng <a href="/login">đăng nhập</a> để thanh toán!</div>
+{%endif%}
+
+
+{%else%}
+<div>Không có sản phẩm trong giỏ hàng!</div>
+{%endif%}
+{%endblock%}
